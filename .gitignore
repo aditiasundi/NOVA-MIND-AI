@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
+coverage/
+.vscode/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.log
+*.sqlite
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
