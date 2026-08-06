@@ -5,6 +5,7 @@ import { apiFetch } from '../utils/api';
 export default function HistoryPage() {
   const [history, setHistory] = useState([]);
   const [search, setSearch] = useState('');
+  const [pendingDeleteId, setPendingDeleteId] = useState(null);
 
   useEffect(() => {
     const token = localStorage.getItem('novamind_token');
@@ -36,6 +37,7 @@ export default function HistoryPage() {
         return;
       }
       setHistory((prev) => prev.filter((item) => item._id !== chatId));
+      setPendingDeleteId(null);
       toast.success('Chat deleted');
     } catch (error) {
       toast.error('Could not delete chat');
@@ -75,9 +77,32 @@ export default function HistoryPage() {
                   <p className="text-sm uppercase tracking-[0.28em] text-indigo-300">{chat.mode}</p>
                   <h2 className="mt-3 text-xl font-semibold text-white">{chat.title}</h2>
                 </div>
-                <button onClick={() => deleteChat(chat._id)} className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10">
-                  Delete
-                </button>
+                {pendingDeleteId === chat._id ? (
+                  <div className="flex items-center gap-2" role="group" aria-label="Confirm deletion">
+                    <button
+                      onClick={() => deleteChat(chat._id)}
+                      className="rounded-full bg-red-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                      aria-label={`Confirm deleting ${chat.title}`}
+                    >
+                      Confirm
+                    </button>
+                    <button
+                      onClick={() => setPendingDeleteId(null)}
+                      className="rounded-full border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                      aria-label={`Cancel deleting ${chat.title}`}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => setPendingDeleteId(chat._id)}
+                    className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                    aria-label={`Delete conversation: ${chat.title}`}
+                  >
+                    Delete
+                  </button>
+                )}
               </div>
               <p className="mt-4 text-sm leading-6 text-slate-400">{chat.messages.at(-1)?.content.slice(0, 170)}...</p>
             </div>
