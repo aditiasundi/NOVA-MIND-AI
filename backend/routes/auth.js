@@ -1,13 +1,23 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const rateLimit = require('express-rate-limit');
 const auth = require('../middleware/auth');
 const User = require('../models/User');
 const { validateRegister, validateLogin } = require('../middleware/validation');
 
 const router = express.Router();
 
-router.post('/register', validateRegister, async (req, res) => {
+// Strict rate limit for auth routes to prevent brute-force attacks (15 requests per 15 minutes)
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 15,
+  message: { error: 'Too many authentication attempts, please try again after 15 minutes' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+router.post('/register', authLimiter, validateRegister, async (req, res) => {
   try {
     const { name, email, password, college, department, semester } = req.body;
     const existingUser = await User.findOne({ email });
@@ -48,7 +58,7 @@ router.post('/register', validateRegister, async (req, res) => {
   }
 });
 
-router.post('/login', validateLogin, async (req, res) => {
+router.post('/login', authLimiter, validateLogin, async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });

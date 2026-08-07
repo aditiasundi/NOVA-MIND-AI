@@ -1,0 +1,4 @@
+## 2026-08-07 - Rate Limiting & Proxy Configuration Gap
+**Vulnerability:** The application was missing rate-limiting on sensitive authentication routes (`/auth/register`, `/auth/login`), exposing it to brute-force and credential-stuffing attacks. Additionally, the Express application lacked a trust proxy configuration.
+**Learning:** Adding rate limiting to Express applications without setting `app.set('trust proxy', 1)` can lead to rate-limiting the load balancer or reverse proxy's IP address instead of the actual client. This either allows malicious actors to easily bypass rate limits (if they spoof headers) or causes denial-of-service for all users of the app by blocking the proxy's IP.
+**Prevention:** Always pair `express-rate-limit` configurations on critical routes with a proper `trust proxy` setting (e.g., `app.set('trust proxy', 1)`) so the actual client IP is reliably extracted from headers like `X-Forwarded-For`.
