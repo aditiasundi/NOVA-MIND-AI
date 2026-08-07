@@ -12,6 +12,9 @@ const bookmarkRoutes = require('./routes/bookmark');
 dotenv.config();
 
 const app = express();
+// Trust proxy (1 hop) to correctly extract client IP in containerized/reverse-proxied deployments
+app.set('trust proxy', 1);
+
 const PORT = process.env.PORT || 5000;
 
 app.use(helmet());
