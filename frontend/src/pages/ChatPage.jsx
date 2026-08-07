@@ -85,8 +85,27 @@ export default function ChatPage() {
                 </div>
               )}
               {messages.map((message, index) => (
-                <motion.div key={index} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className={`rounded-3xl p-6 ${message.role === 'assistant' ? 'bg-slate-950/90 border border-indigo-500/20' : 'bg-slate-900/80 border border-slate-800/80'}`}>
-                  <p className="mb-4 text-xs uppercase tracking-[0.3em] text-slate-400">{message.role === 'assistant' ? 'NovaMind' : 'You'}</p>
+                <motion.div key={index} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className={`relative rounded-3xl p-6 ${message.role === 'assistant' ? 'bg-slate-950/90 border border-indigo-500/20' : 'bg-slate-900/80 border border-slate-800/80'}`}>
+                  <div className="flex items-center justify-between gap-4 mb-4">
+                    <p className="text-xs uppercase tracking-[0.3em] text-slate-400">{message.role === 'assistant' ? 'NovaMind' : 'You'}</p>
+                    {message.role === 'assistant' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(message.content);
+                          toast.success('Response copied to clipboard!');
+                        }}
+                        className="rounded-lg p-1.5 text-slate-400 hover:text-white hover:bg-slate-800/80 focus-visible:ring-2 focus-visible:ring-indigo-500 transition"
+                        aria-label="Copy response to clipboard"
+                        title="Copy response"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
+                          <rect x="9" y="9" width="10" height="10" rx="2" ry="2" />
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                      </button>
+                    )}
+                  </div>
                   <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
                     code({ className, children }) {
                       return (
@@ -102,13 +121,23 @@ export default function ChatPage() {
               ))}
             </div>
             <form onSubmit={submitChat} className="mt-8 space-y-4">
-              <textarea
-                value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
-                rows={4}
-                placeholder="Type your question or problem description..."
-                className="w-full rounded-3xl border border-slate-700 bg-slate-950/90 px-5 py-4 text-sm text-white outline-none transition focus:border-indigo-400"
-              />
+              <div className="relative">
+                <label htmlFor="chat-prompt" className="sr-only">
+                  Type your question or problem description
+                </label>
+                <textarea
+                  id="chat-prompt"
+                  value={prompt}
+                  onChange={(e) => setPrompt(e.target.value.slice(0, 1000))}
+                  rows={4}
+                  maxLength={1000}
+                  placeholder="Type your question or problem description..."
+                  className="w-full rounded-3xl border border-slate-700 bg-slate-950/90 px-5 py-4 text-sm text-white outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/50"
+                />
+                <div className="absolute bottom-3 right-4 text-[10px] uppercase tracking-wider text-slate-500/80 select-none">
+                  {prompt.length}/1000
+                </div>
+              </div>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-sm text-slate-400">Need ideas? Try 'Create a quick DSA quiz on binary search.'</span>
                 <button type="submit" className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400">
