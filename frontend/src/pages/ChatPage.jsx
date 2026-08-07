@@ -61,9 +61,15 @@ export default function ChatPage() {
               <p className="text-sm uppercase tracking-[0.36em] text-indigo-300">Chat sidebar</p>
               <h2 className="mt-3 text-3xl font-semibold">NovaMind modes</h2>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-3" role="tablist" aria-label="NovaMind study modes">
               {modes.map((item) => (
-                <button key={item} onClick={() => setMode(item)} className={`w-full rounded-3xl border px-5 py-4 text-left transition ${mode === item ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-indigo-500/50 hover:bg-slate-900'}`}>
+                <button
+                  key={item}
+                  onClick={() => setMode(item)}
+                  role="tab"
+                  aria-selected={mode === item}
+                  className={`w-full rounded-3xl border px-5 py-4 text-left transition focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 focus:outline-none ${mode === item ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-indigo-500/50 hover:bg-slate-900'}`}
+                >
                   <p className="font-semibold">{item}</p>
                   <p className="mt-1 text-sm text-slate-400">{item === 'Study Mode' ? 'General academic help' : 'Focus on ' + item.toLowerCase()}</p>
                 </button>
@@ -107,11 +113,11 @@ export default function ChatPage() {
                 onChange={(e) => setPrompt(e.target.value)}
                 rows={4}
                 placeholder="Type your question or problem description..."
-                className="w-full rounded-3xl border border-slate-700 bg-slate-950/90 px-5 py-4 text-sm text-white outline-none transition focus:border-indigo-400"
+                className="w-full rounded-3xl border border-slate-700 bg-slate-950/90 px-5 py-4 text-sm text-white outline-none transition focus:border-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               />
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-sm text-slate-400">Need ideas? Try 'Create a quick DSA quiz on binary search.'</span>
-                <button type="submit" className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400">
+                <button type="submit" className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 focus:outline-none">
                   {loading ? 'Thinking...' : 'Send to NovaMind'}
                 </button>
               </div>
