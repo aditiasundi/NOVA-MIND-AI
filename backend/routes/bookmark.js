@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const auth = require('../middleware/auth');
 const Bookmark = require('../models/Bookmark');
 const Chat = require('../models/Chat');
@@ -11,6 +12,14 @@ router.post('/', auth, async (req, res) => {
     const { chatId, content } = req.body;
     if (!chatId || !content) {
       return res.status(400).json({ error: 'Chat ID and content are required' });
+    }
+
+    if (typeof chatId !== 'string' || !mongoose.Types.ObjectId.isValid(chatId)) {
+      return res.status(400).json({ error: 'Invalid chat ID format' });
+    }
+
+    if (typeof content !== 'string') {
+      return res.status(400).json({ error: 'Content must be a string' });
     }
 
     const chat = await Chat.findOne({ _id: chatId, user: req.user.id });
