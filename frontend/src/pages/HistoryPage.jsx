@@ -5,6 +5,7 @@ import { apiFetch } from '../utils/api';
 export default function HistoryPage() {
   const [history, setHistory] = useState([]);
   const [search, setSearch] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
 
   useEffect(() => {
     const token = localStorage.getItem('novamind_token');
@@ -37,6 +38,7 @@ export default function HistoryPage() {
       }
       setHistory((prev) => prev.filter((item) => item._id !== chatId));
       toast.success('Chat deleted');
+      setConfirmDeleteId(null);
     } catch (error) {
       toast.error('Could not delete chat');
     }
@@ -53,12 +55,14 @@ export default function HistoryPage() {
             <h1 className="mt-3 text-4xl font-semibold">Review your previous sessions</h1>
           </div>
           <div className="flex w-full max-w-sm items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-4 py-3">
+            <label htmlFor="search-history" className="sr-only">Search previous conversations</label>
             <input
+              id="search-history"
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search chats"
-              className="w-full bg-transparent text-sm text-white outline-none"
+              className="w-full bg-transparent text-sm text-white outline-none focus:ring-0"
             />
           </div>
         </div>
@@ -75,9 +79,33 @@ export default function HistoryPage() {
                   <p className="text-sm uppercase tracking-[0.28em] text-indigo-300">{chat.mode}</p>
                   <h2 className="mt-3 text-xl font-semibold text-white">{chat.title}</h2>
                 </div>
-                <button onClick={() => deleteChat(chat._id)} className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10">
-                  Delete
-                </button>
+                {confirmDeleteId === chat._id ? (
+                  <div className="flex items-center gap-2" role="alert">
+                    <button
+                      onClick={() => deleteChat(chat._id)}
+                      className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-500"
+                      aria-label="Confirm deletion of this chat session"
+                    >
+                      Confirm Delete
+                    </button>
+                    <button
+                      onClick={() => setConfirmDeleteId(null)}
+                      className="rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      aria-label="Cancel deletion of this chat session"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => setConfirmDeleteId(chat._id)}
+                    className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-red-500"
+                    aria-label={`Delete chat session titled ${chat.title}`}
+                    title="Delete chat session"
+                  >
+                    Delete
+                  </button>
+                )}
               </div>
               <p className="mt-4 text-sm leading-6 text-slate-400">{chat.messages.at(-1)?.content.slice(0, 170)}...</p>
             </div>
