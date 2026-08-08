@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const axios = require('axios');
 const auth = require('../middleware/auth');
 const { validateChat } = require('../middleware/validation');
@@ -22,6 +23,11 @@ router.get('/history', auth, async (req, res) => {
 router.post('/', auth, validateChat, async (req, res) => {
   try {
     const { prompt, mode, chatId } = req.body;
+
+    if (chatId && !mongoose.Types.ObjectId.isValid(chatId)) {
+      return res.status(400).json({ error: 'Invalid Chat ID format' });
+    }
+
     const user = await User.findById(req.user.id);
     if (!user) {
       return res.status(404).json({ error: 'User not found' });
@@ -81,6 +87,9 @@ router.post('/', auth, validateChat, async (req, res) => {
 
 router.delete('/:id', auth, async (req, res) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid Chat ID format' });
+    }
     const chat = await Chat.findOneAndDelete({ _id: req.params.id, user: req.user.id });
     if (!chat) {
       return res.status(404).json({ error: 'Chat not found' });
@@ -94,6 +103,9 @@ router.delete('/:id', auth, async (req, res) => {
 
 router.patch('/:id/pin', auth, async (req, res) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid Chat ID format' });
+    }
     const chat = await Chat.findOneAndUpdate(
       { _id: req.params.id, user: req.user.id },
       { pinned: req.body.pinned },
