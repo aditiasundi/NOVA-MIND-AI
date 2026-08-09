@@ -3,15 +3,13 @@ const auth = require('../middleware/auth');
 const Bookmark = require('../models/Bookmark');
 const Chat = require('../models/Chat');
 const User = require('../models/User');
+const { validateBookmark } = require('../middleware/validation');
 
 const router = express.Router();
 
-router.post('/', auth, async (req, res) => {
+router.post('/', auth, validateBookmark, async (req, res) => {
   try {
     const { chatId, content } = req.body;
-    if (!chatId || !content) {
-      return res.status(400).json({ error: 'Chat ID and content are required' });
-    }
 
     const chat = await Chat.findOne({ _id: chatId, user: req.user.id });
     if (!chat) {
