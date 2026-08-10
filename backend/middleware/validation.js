@@ -25,6 +25,8 @@ exports.validateLogin = (req, res, next) => {
   next();
 };
 
+const mongoose = require('mongoose');
+
 exports.validateChat = (req, res, next) => {
   const { prompt, mode } = req.body;
   if (!prompt || prompt.trim().length === 0) {
@@ -32,6 +34,14 @@ exports.validateChat = (req, res, next) => {
   }
   if (!mode) {
     return res.status(400).json({ error: 'AI mode is required' });
+  }
+  next();
+};
+
+exports.validateId = (req, res, next) => {
+  const id = req.params.id;
+  if (id && !mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid ID format' });
   }
   next();
 };
