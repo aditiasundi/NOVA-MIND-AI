@@ -1,12 +1,13 @@
 const express = require('express');
 const auth = require('../middleware/auth');
+const { validateId } = require('../middleware/validation');
 const Bookmark = require('../models/Bookmark');
 const Chat = require('../models/Chat');
 const User = require('../models/User');
 
 const router = express.Router();
 
-router.post('/', auth, async (req, res) => {
+router.post('/', auth, validateId, async (req, res) => {
   try {
     const { chatId, content } = req.body;
     if (!chatId || !content) {
