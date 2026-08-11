@@ -14,6 +14,7 @@ export default function ChatPage() {
   const [prompt, setPrompt] = useState('Explain the difference between stack and queue in data structures.');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [copiedIndex, setCopiedIndex] = useState(null);
 
   useEffect(() => {
     const stored = JSON.parse(localStorage.getItem('novamind_user')) || null;
@@ -63,7 +64,11 @@ export default function ChatPage() {
             </div>
             <div className="space-y-3">
               {modes.map((item) => (
-                <button key={item} onClick={() => setMode(item)} className={`w-full rounded-3xl border px-5 py-4 text-left transition ${mode === item ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-indigo-500/50 hover:bg-slate-900'}`}>
+                <button
+                  key={item}
+                  onClick={() => setMode(item)}
+                  className={`w-full rounded-3xl border px-5 py-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${mode === item ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-indigo-500/50 hover:bg-slate-900'}`}
+                >
                   <p className="font-semibold">{item}</p>
                   <p className="mt-1 text-sm text-slate-400">{item === 'Study Mode' ? 'General academic help' : 'Focus on ' + item.toLowerCase()}</p>
                 </button>
@@ -94,15 +99,23 @@ export default function ChatPage() {
                         onClick={() => {
                           navigator.clipboard.writeText(message.content);
                           toast.success('Response copied to clipboard!');
+                          setCopiedIndex(index);
+                          setTimeout(() => setCopiedIndex(null), 2000);
                         }}
                         className="rounded-lg p-1.5 text-slate-400 hover:text-white hover:bg-slate-800/80 focus-visible:ring-2 focus-visible:ring-indigo-500 transition"
-                        aria-label="Copy response to clipboard"
-                        title="Copy response"
+                        aria-label={copiedIndex === index ? "Response copied" : "Copy response to clipboard"}
+                        title={copiedIndex === index ? "Response copied" : "Copy response"}
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
-                          <rect x="9" y="9" width="10" height="10" rx="2" ry="2" />
-                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                        </svg>
+                        {copiedIndex === index ? (
+                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 text-emerald-400">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                          </svg>
+                        ) : (
+                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
+                            <rect x="9" y="9" width="10" height="10" rx="2" ry="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                          </svg>
+                        )}
                       </button>
                     )}
                   </div>
@@ -139,9 +152,32 @@ export default function ChatPage() {
                 </div>
               </div>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-sm text-slate-400">Need ideas? Try 'Create a quick DSA quiz on binary search.'</span>
-                <button type="submit" className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400">
-                  {loading ? 'Thinking...' : 'Send to NovaMind'}
+                <span className="text-sm text-slate-400">
+                  Need ideas? Try{' '}
+                  <button
+                    type="button"
+                    onClick={() => setPrompt('Create a quick DSA quiz on binary search.')}
+                    className="text-indigo-400 hover:text-indigo-300 underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md transition"
+                  >
+                    'Create a quick DSA quiz on binary search.'
+                  </button>
+                </span>
+                <button
+                  type="submit"
+                  disabled={loading || !prompt.trim()}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-indigo-500"
+                >
+                  {loading ? (
+                    <>
+                      <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      Thinking...
+                    </>
+                  ) : (
+                    'Send to NovaMind'
+                  )}
                 </button>
               </div>
             </form>
