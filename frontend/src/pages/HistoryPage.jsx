@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { apiFetch } from '../utils/api';
+import Layout from '../components/Layout';
 
 export default function HistoryPage() {
   const [history, setHistory] = useState([]);
@@ -45,45 +46,47 @@ export default function HistoryPage() {
   const filtered = history.filter((item) => item.title.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="min-h-screen bg-slate-950 px-6 py-16 text-white">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.36em] text-indigo-300">Chat history</p>
-            <h1 className="mt-3 text-4xl font-semibold">Review your previous sessions</h1>
-          </div>
-          <div className="flex w-full max-w-sm items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-4 py-3">
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search chats"
-              className="w-full bg-transparent text-sm text-white outline-none"
-            />
-          </div>
-        </div>
-        <div className="grid gap-5">
-          {filtered.length === 0 && (
-            <div className="rounded-3xl border border-slate-800/90 bg-slate-950/80 p-8 text-slate-400">
-              No conversations match your search yet.
+    <Layout>
+      <div className="min-h-screen bg-slate-950 px-6 py-16 text-white">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm uppercase tracking-[0.36em] text-indigo-300">Chat history</p>
+              <h1 className="mt-3 text-4xl font-semibold">Review your previous sessions</h1>
             </div>
-          )}
-          {filtered.map((chat) => (
-            <div key={chat._id} className="rounded-3xl border border-slate-800/90 bg-slate-900/80 p-6 shadow-glass">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm uppercase tracking-[0.28em] text-indigo-300">{chat.mode}</p>
-                  <h2 className="mt-3 text-xl font-semibold text-white">{chat.title}</h2>
-                </div>
-                <button onClick={() => deleteChat(chat._id)} className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10">
-                  Delete
-                </button>
+            <div className="flex w-full max-w-sm items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-4 py-3">
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search chats"
+                className="w-full bg-transparent text-sm text-white outline-none"
+              />
+            </div>
+          </div>
+          <div className="grid gap-5">
+            {filtered.length === 0 && (
+              <div className="rounded-3xl border border-slate-800/90 bg-slate-950/80 p-8 text-slate-400">
+                No conversations match your search yet.
               </div>
-              <p className="mt-4 text-sm leading-6 text-slate-400">{chat.messages.at(-1)?.content.slice(0, 170)}...</p>
-            </div>
-          ))}
+            )}
+            {filtered.map((chat) => (
+              <div key={chat._id} className="rounded-3xl border border-slate-800/90 bg-slate-900/80 p-6 shadow-glass">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-sm uppercase tracking-[0.28em] text-indigo-300">{chat.mode}</p>
+                    <h2 className="mt-3 text-xl font-semibold text-white">{chat.title}</h2>
+                  </div>
+                  <button onClick={() => deleteChat(chat._id)} className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:outline-none">
+                    Delete
+                  </button>
+                </div>
+                <p className="mt-4 text-sm leading-6 text-slate-400">{chat.messages.at(-1)?.content.slice(0, 170)}...</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </Layout>
   );
 }
