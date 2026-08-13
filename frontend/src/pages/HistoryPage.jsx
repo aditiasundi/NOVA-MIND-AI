@@ -5,6 +5,17 @@ import { apiFetch } from '../utils/api';
 export default function HistoryPage() {
   const [history, setHistory] = useState([]);
   const [search, setSearch] = useState('');
+  const [confirmingId, setConfirmingId] = useState(null);
+
+  useEffect(() => {
+    let timer;
+    if (confirmingId) {
+      timer = setTimeout(() => {
+        setConfirmingId(null);
+      }, 3000);
+    }
+    return () => clearTimeout(timer);
+  }, [confirmingId]);
 
   useEffect(() => {
     const token = localStorage.getItem('novamind_token');
@@ -52,8 +63,10 @@ export default function HistoryPage() {
             <p className="text-sm uppercase tracking-[0.36em] text-indigo-300">Chat history</p>
             <h1 className="mt-3 text-4xl font-semibold">Review your previous sessions</h1>
           </div>
-          <div className="flex w-full max-w-sm items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-4 py-3">
+          <div className="flex w-full max-w-sm items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-4 py-3 focus-within:ring-2 focus-within:ring-indigo-500/50 transition">
+            <label htmlFor="search-chats" className="sr-only">Search chats by title</label>
             <input
+              id="search-chats"
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -75,9 +88,37 @@ export default function HistoryPage() {
                   <p className="text-sm uppercase tracking-[0.28em] text-indigo-300">{chat.mode}</p>
                   <h2 className="mt-3 text-xl font-semibold text-white">{chat.title}</h2>
                 </div>
-                <button onClick={() => deleteChat(chat._id)} className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10">
-                  Delete
-                </button>
+                <div className="flex items-center gap-2">
+                  {confirmingId === chat._id ? (
+                    <>
+                      <button
+                        onClick={() => {
+                          setConfirmingId(null);
+                          deleteChat(chat._id);
+                        }}
+                        className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-500 focus-visible:ring-2 focus-visible:ring-red-500"
+                        aria-label={`Confirm deleting chat ${chat.title}`}
+                      >
+                        Confirm
+                      </button>
+                      <button
+                        onClick={() => setConfirmingId(null)}
+                        className="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-300 transition hover:border-slate-600 hover:text-white focus-visible:ring-2 focus-visible:ring-slate-500"
+                        aria-label="Cancel delete"
+                      >
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => setConfirmingId(chat._id)}
+                      className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-red-500"
+                      aria-label={`Delete chat ${chat.title}`}
+                    >
+                      Delete
+                    </button>
+                  )}
+                </div>
               </div>
               <p className="mt-4 text-sm leading-6 text-slate-400">{chat.messages.at(-1)?.content.slice(0, 170)}...</p>
             </div>
