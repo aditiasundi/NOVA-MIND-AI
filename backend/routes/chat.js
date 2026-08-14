@@ -1,7 +1,7 @@
 const express = require('express');
 const axios = require('axios');
 const auth = require('../middleware/auth');
-const { validateChat } = require('../middleware/validation');
+const { validateChat, validateObjectIdParam } = require('../middleware/validation');
 const Chat = require('../models/Chat');
 const User = require('../models/User');
 
@@ -79,7 +79,7 @@ router.post('/', auth, validateChat, async (req, res) => {
   }
 });
 
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', auth, validateObjectIdParam('id'), async (req, res) => {
   try {
     const chat = await Chat.findOneAndDelete({ _id: req.params.id, user: req.user.id });
     if (!chat) {
@@ -92,11 +92,11 @@ router.delete('/:id', auth, async (req, res) => {
   }
 });
 
-router.patch('/:id/pin', auth, async (req, res) => {
+router.patch('/:id/pin', auth, validateObjectIdParam('id'), async (req, res) => {
   try {
     const chat = await Chat.findOneAndUpdate(
       { _id: req.params.id, user: req.user.id },
-      { pinned: req.body.pinned },
+      { pinned: Boolean(req.body.pinned) },
       { new: true }
     );
     if (!chat) {
