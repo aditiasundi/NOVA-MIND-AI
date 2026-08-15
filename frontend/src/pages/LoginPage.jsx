@@ -42,31 +42,46 @@ export default function LoginPage() {
       <div className="mx-auto px-6">
         <AuthCard title="Welcome back">
           <form onSubmit={handleSubmit} className="space-y-5">
-            <label className="block text-sm text-slate-300">
-              Email address
+            <label htmlFor="login-email" className="block text-sm text-slate-300">
+              Email address <span className="text-indigo-400" aria-hidden="true">*</span>
               <input
+                id="login-email"
                 name="email"
                 type="email"
+                required
                 value={form.email}
                 onChange={handleChange}
-                className="mt-2 w-full rounded-3xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-400"
+                className="mt-2 w-full rounded-3xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               />
             </label>
-            <label className="block text-sm text-slate-300">
-              Password
+            <label htmlFor="login-password" className="block text-sm text-slate-300">
+              Password <span className="text-indigo-400" aria-hidden="true">*</span>
               <input
+                id="login-password"
                 name="password"
                 type="password"
+                required
                 value={form.password}
                 onChange={handleChange}
-                className="mt-2 w-full rounded-3xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-400"
+                className="mt-2 w-full rounded-3xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               />
             </label>
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center rounded-full bg-indigo-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400"
+              disabled={loading}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-indigo-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {loading ? 'Signing in...' : 'Sign In'}
+              {loading ? (
+                <>
+                  <svg className="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  <span>Signing in...</span>
+                </>
+              ) : (
+                'Sign In'
+              )}
             </button>
           </form>
           <p className="text-center text-sm text-slate-400">
