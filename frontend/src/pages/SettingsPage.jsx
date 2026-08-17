@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
 
 export default function SettingsPage() {
   const [theme, setTheme] = useState('dark');
@@ -9,8 +10,11 @@ export default function SettingsPage() {
   }, []);
 
   const handleTheme = (selected) => {
-    setTheme(selected);
-    localStorage.setItem('novamind_theme', selected);
+    if (theme !== selected) {
+      setTheme(selected);
+      localStorage.setItem('novamind_theme', selected);
+      toast.success(`Theme updated to ${selected} mode`);
+    }
   };
 
   return (
@@ -22,10 +26,20 @@ export default function SettingsPage() {
           <div className="rounded-3xl border border-slate-800/90 bg-slate-950/90 p-6">
             <p className="text-sm uppercase tracking-[0.28em] text-slate-400">Theme</p>
             <div className="mt-5 flex gap-3">
-              <button onClick={() => handleTheme('dark')} className={`rounded-3xl px-4 py-3 text-sm font-semibold transition ${theme === 'dark' ? 'bg-indigo-500 text-white' : 'border border-slate-700 bg-slate-900 text-slate-300'}`}>
+              <button
+                type="button"
+                aria-pressed={theme === 'dark'}
+                onClick={() => handleTheme('dark')}
+                className={`rounded-3xl px-4 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${theme === 'dark' ? 'bg-indigo-500 text-white' : 'border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800'}`}
+              >
                 Dark
               </button>
-              <button onClick={() => handleTheme('light')} className={`rounded-3xl px-4 py-3 text-sm font-semibold transition ${theme === 'light' ? 'bg-indigo-500 text-white' : 'border border-slate-700 bg-slate-900 text-slate-300'}`}>
+              <button
+                type="button"
+                aria-pressed={theme === 'light'}
+                onClick={() => handleTheme('light')}
+                className={`rounded-3xl px-4 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${theme === 'light' ? 'bg-indigo-500 text-white' : 'border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800'}`}
+              >
                 Light
               </button>
             </div>
