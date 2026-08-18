@@ -30,6 +30,9 @@ exports.validateChat = (req, res, next) => {
   if (!prompt || prompt.trim().length === 0) {
     return res.status(400).json({ error: 'Chat prompt cannot be empty' });
   }
+  if (prompt.length > 4000) {
+    return res.status(400).json({ error: 'Chat prompt exceeds maximum length of 4000 characters' });
+  }
   if (!mode) {
     return res.status(400).json({ error: 'AI mode is required' });
   }
