@@ -63,7 +63,7 @@ export default function ChatPage() {
             </div>
             <div className="space-y-3">
               {modes.map((item) => (
-                <button key={item} onClick={() => setMode(item)} className={`w-full rounded-3xl border px-5 py-4 text-left transition ${mode === item ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-indigo-500/50 hover:bg-slate-900'}`}>
+                <button key={item} onClick={() => setMode(item)} className={`w-full rounded-3xl border px-5 py-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${mode === item ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-indigo-500/50 hover:bg-slate-900'}`}>
                   <p className="font-semibold">{item}</p>
                   <p className="mt-1 text-sm text-slate-400">{item === 'Study Mode' ? 'General academic help' : 'Focus on ' + item.toLowerCase()}</p>
                 </button>
@@ -139,8 +139,27 @@ export default function ChatPage() {
                 </div>
               </div>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-sm text-slate-400">Need ideas? Try 'Create a quick DSA quiz on binary search.'</span>
-                <button type="submit" className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400">
+                <span className="text-sm text-slate-400">
+                  Need ideas? Try{' '}
+                  <button
+                    type="button"
+                    onClick={() => setPrompt('Create a quick DSA quiz on binary search.')}
+                    className="rounded px-1 text-indigo-400 underline underline-offset-2 transition hover:text-indigo-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  >
+                    'Create a quick DSA quiz on binary search.'
+                  </button>
+                </span>
+                <button
+                  type="submit"
+                  disabled={loading || !prompt.trim()}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                >
+                  {loading && (
+                    <svg className="h-4 w-4 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                    </svg>
+                  )}
                   {loading ? 'Thinking...' : 'Send to NovaMind'}
                 </button>
               </div>
