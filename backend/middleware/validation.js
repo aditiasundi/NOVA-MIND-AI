@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const validator = require('validator');
 
 exports.validateRegister = (req, res, next) => {
@@ -34,4 +35,16 @@ exports.validateChat = (req, res, next) => {
     return res.status(400).json({ error: 'AI mode is required' });
   }
   next();
+};
+
+exports.validateObjectId = (paramNames = ['id']) => {
+  return (req, res, next) => {
+    for (const param of paramNames) {
+      const id = req.params[param] || req.body[param];
+      if (id && !mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ error: `Invalid ${param}` });
+      }
+    }
+    next();
+  };
 };
