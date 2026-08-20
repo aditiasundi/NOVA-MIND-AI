@@ -1,4 +1,13 @@
 const validator = require('validator');
+const mongoose = require('mongoose');
+
+exports.validateObjectId = (paramName) => (req, res, next) => {
+  const id = req.params[paramName] || req.body[paramName];
+  if (id && !mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: `Invalid ${paramName}` });
+  }
+  next();
+};
 
 exports.validateRegister = (req, res, next) => {
   const { name, email, password } = req.body;
