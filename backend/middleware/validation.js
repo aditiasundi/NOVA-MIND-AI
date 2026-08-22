@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const validator = require('validator');
 
 exports.validateRegister = (req, res, next) => {
@@ -30,8 +31,19 @@ exports.validateChat = (req, res, next) => {
   if (!prompt || prompt.trim().length === 0) {
     return res.status(400).json({ error: 'Chat prompt cannot be empty' });
   }
+  if (prompt.length > 4000) {
+    return res.status(400).json({ error: 'Chat prompt exceeds maximum length of 4000 characters' });
+  }
   if (!mode) {
     return res.status(400).json({ error: 'AI mode is required' });
+  }
+  next();
+};
+
+exports.validateObjectId = (paramName = 'id') => (req, res, next) => {
+  const id = req.params[paramName] || req.body[paramName];
+  if (id && !mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ error: 'Invalid ID format' });
   }
   next();
 };
