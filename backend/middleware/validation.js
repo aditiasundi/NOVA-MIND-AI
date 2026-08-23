@@ -14,6 +14,18 @@ exports.validateRegister = (req, res, next) => {
   next();
 };
 
+const mongoose = require('mongoose');
+
+exports.validateObjectId = (paramName = 'id', source = 'params') => {
+  return (req, res, next) => {
+    const value = req[source]?.[paramName];
+    if (value && !mongoose.Types.ObjectId.isValid(value)) {
+      return res.status(400).json({ error: `Invalid ID format for ${paramName}` });
+    }
+    next();
+  };
+};
+
 exports.validateLogin = (req, res, next) => {
   const { email, password } = req.body;
   if (!email || !password) {
