@@ -63,7 +63,13 @@ export default function ChatPage() {
             </div>
             <div className="space-y-3">
               {modes.map((item) => (
-                <button key={item} onClick={() => setMode(item)} className={`w-full rounded-3xl border px-5 py-4 text-left transition ${mode === item ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-indigo-500/50 hover:bg-slate-900'}`}>
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={mode === item}
+                  onClick={() => setMode(item)}
+                  className={`w-full rounded-3xl border px-5 py-4 text-left transition focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none ${mode === item ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-indigo-500/50 hover:bg-slate-900'}`}
+                >
                   <p className="font-semibold">{item}</p>
                   <p className="mt-1 text-sm text-slate-400">{item === 'Study Mode' ? 'General academic help' : 'Focus on ' + item.toLowerCase()}</p>
                 </button>
@@ -139,8 +145,18 @@ export default function ChatPage() {
                 </div>
               </div>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-sm text-slate-400">Need ideas? Try 'Create a quick DSA quiz on binary search.'</span>
-                <button type="submit" className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400">
+                <button
+                  type="button"
+                  onClick={() => setPrompt('Create a quick DSA quiz on binary search.')}
+                  className="text-left text-sm text-slate-400 transition hover:text-slate-200 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none rounded-md"
+                >
+                  Need ideas? Try <span className="text-indigo-400 underline decoration-indigo-500/40 underline-offset-2 hover:text-indigo-300">'Create a quick DSA quiz on binary search.'</span>
+                </button>
+                <button
+                  type="submit"
+                  disabled={loading || !prompt.trim()}
+                  className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none"
+                >
                   {loading ? 'Thinking...' : 'Send to NovaMind'}
                 </button>
               </div>
