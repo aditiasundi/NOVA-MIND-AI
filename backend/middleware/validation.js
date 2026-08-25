@@ -30,8 +30,22 @@ exports.validateChat = (req, res, next) => {
   if (!prompt || prompt.trim().length === 0) {
     return res.status(400).json({ error: 'Chat prompt cannot be empty' });
   }
+  if (prompt.length > 4000) {
+    return res.status(400).json({ error: 'Chat prompt cannot exceed 4000 characters' });
+  }
   if (!mode) {
     return res.status(400).json({ error: 'AI mode is required' });
   }
   next();
+};
+
+exports.validateObjectId = (paramName = 'id') => {
+  const mongoose = require('mongoose');
+  return (req, res, next) => {
+    const id = req.params[paramName] || req.body[paramName];
+    if (id && !mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: `Invalid ${paramName} format` });
+    }
+    next();
+  };
 };
