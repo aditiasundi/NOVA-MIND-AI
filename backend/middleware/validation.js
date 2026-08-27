@@ -1,4 +1,15 @@
 const validator = require('validator');
+const mongoose = require('mongoose');
+
+exports.validateObjectId = (paramName = 'id', location = 'params') => {
+  return (req, res, next) => {
+    const value = location === 'body' ? req.body[paramName] : req.params[paramName];
+    if (value && !mongoose.Types.ObjectId.isValid(value)) {
+      return res.status(400).json({ error: `Invalid ${paramName}` });
+    }
+    next();
+  };
+};
 
 exports.validateRegister = (req, res, next) => {
   const { name, email, password } = req.body;
@@ -29,6 +40,9 @@ exports.validateChat = (req, res, next) => {
   const { prompt, mode } = req.body;
   if (!prompt || prompt.trim().length === 0) {
     return res.status(400).json({ error: 'Chat prompt cannot be empty' });
+  }
+  if (prompt.length > 4000) {
+    return res.status(400).json({ error: 'Chat prompt exceeds maximum length of 4000 characters' });
   }
   if (!mode) {
     return res.status(400).json({ error: 'AI mode is required' });
