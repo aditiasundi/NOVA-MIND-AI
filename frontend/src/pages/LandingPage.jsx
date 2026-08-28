@@ -25,10 +25,10 @@ export default function LandingPage() {
                 Boost learning, solve coding problems, prepare for exams, and refine your resume with a polished AI assistant built for college projects.
               </p>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <Link to="/register" className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400">
+                <Link to="/register" className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
                   Start Learning
                 </Link>
-                <Link to="/features" className="inline-flex items-center justify-center rounded-full border border-slate-700 px-7 py-3 text-sm font-semibold text-slate-200 transition hover:border-indigo-400 hover:text-white">
+                <Link to="/features" className="inline-flex items-center justify-center rounded-full border border-slate-700 px-7 py-3 text-sm font-semibold text-slate-200 transition hover:border-indigo-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
                   Explore Features
                 </Link>
               </div>
