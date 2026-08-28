@@ -25,10 +25,10 @@ export default function Layout({ children }) {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <Link to="/login" className="rounded-full border border-slate-700 px-5 py-2 text-sm text-slate-200 transition hover:border-indigo-400 hover:text-white">
+            <Link to="/login" className="rounded-full border border-slate-700 px-5 py-2 text-sm text-slate-200 transition hover:border-indigo-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
               Login
             </Link>
-            <Link to="/register" className="rounded-full bg-indigo-500 px-5 py-2 text-sm text-white transition hover:bg-indigo-400">
+            <Link to="/register" className="rounded-full bg-indigo-500 px-5 py-2 text-sm text-white transition hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
               Sign Up
             </Link>
           </div>
