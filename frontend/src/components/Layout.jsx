@@ -19,7 +19,11 @@ export default function Layout({ children }) {
           </Link>
           <nav className="hidden gap-6 md:flex">
             {navItems.map((item) => (
-              <Link key={item.path} to={item.path} className="text-slate-300 transition hover:text-white">
+              <Link
+                key={item.path}
+                to={item.path}
+                className="rounded-md text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              >
                 {item.label}
               </Link>
             ))}
