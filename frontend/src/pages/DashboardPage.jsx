@@ -35,7 +35,10 @@ export default function DashboardPage() {
                   Continue your study session with smart AI prompts, track conversations, and access your personal CS assistant.
                 </p>
               </div>
-              <Link to="/chat" className="inline-flex rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400">
+              <Link
+                to="/chat"
+                className="inline-flex rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+              >
                 Start a new chat
               </Link>
             </div>
@@ -76,9 +79,20 @@ export default function DashboardPage() {
           <h2 className="mt-3 text-3xl font-semibold text-white">Choose a smart mode</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {modes.map((item) => (
-              <motion.div key={item.label} whileHover={{ y: -6 }} className="rounded-3xl border border-slate-800/90 bg-slate-950/90 p-6">
-                <p className="text-lg font-semibold text-white">{item.label}</p>
-                <p className="mt-3 text-sm leading-6 text-slate-400">{item.description}</p>
+              <motion.div key={item.label} whileHover={{ y: -6 }}>
+                <Link
+                  to={`/chat?mode=${encodeURIComponent(item.label)}`}
+                  className="group block rounded-3xl border border-slate-800/90 bg-slate-950/90 p-6 transition hover:border-indigo-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  aria-label={`Start chat in ${item.label} mode`}
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="text-lg font-semibold text-white group-hover:text-indigo-300 transition-colors">{item.label}</p>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5 text-slate-500 group-hover:text-indigo-400 transition-colors" aria-hidden="true">
+                      <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-slate-400">{item.description}</p>
+                </Link>
               </motion.div>
             ))}
           </div>

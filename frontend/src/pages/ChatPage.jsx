@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -10,7 +11,12 @@ import { apiFetch } from '../utils/api';
 const modes = ['Study Mode', 'Coding Assistant', 'DSA Helper', 'Resume Reviewer', 'Quiz Generator', 'Notes Generator', 'Assignment Helper', 'Viva Preparation'];
 
 export default function ChatPage() {
-  const [mode, setMode] = useState('Study Mode');
+  const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+  const requestedMode = searchParams.get('mode');
+  const initialMode = modes.includes(requestedMode) ? requestedMode : 'Study Mode';
+
+  const [mode, setMode] = useState(initialMode);
   const [prompt, setPrompt] = useState('Explain the difference between stack and queue in data structures.');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
