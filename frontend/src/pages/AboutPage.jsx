@@ -14,11 +14,17 @@ export default function AboutPage() {
                 NovaMind AI is a student-first chatbot designed to support coding, exam preparation, interview readiness, and academic planning. It blends thoughtful UI, secure full-stack architecture, and AI-driven study helpers.
               </p>
             </div>
-            <div className="grid gap-4">
-              <FeatureCard title="Academic assistant" detail="Study mode prompts tailored to CS topics, interview prep, and resume feedback." />
-              <FeatureCard title="Modern frontend" detail="Responsive React interface with Tailwind, motion, and polished cards." />
-              <FeatureCard title="Extensible backend" detail="Express API with authentication, chat storage, and secure validation." />
-            </div>
+            <ul role="list" className="grid gap-4">
+              <li>
+                <FeatureCard title="Academic assistant" detail="Study mode prompts tailored to CS topics, interview prep, and resume feedback." />
+              </li>
+              <li>
+                <FeatureCard title="Modern frontend" detail="Responsive React interface with Tailwind, motion, and polished cards." />
+              </li>
+              <li>
+                <FeatureCard title="Extensible backend" detail="Express API with authentication, chat storage, and secure validation." />
+              </li>
+            </ul>
           </div>
         </div>
       </section>

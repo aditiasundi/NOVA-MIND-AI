@@ -22,11 +22,13 @@ export default function FeaturesPage() {
               NovaMind AI combines a friendly chat experience with study-focused smart modes and backend features that make it feel like a college capstone.
             </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2">
+          <ul role="list" className="grid gap-6 sm:grid-cols-2">
             {bullets.map((item) => (
-              <FeatureCard key={item.title} title={item.title} detail={item.detail} />
+              <li key={item.title}>
+                <FeatureCard title={item.title} detail={item.detail} />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </Layout>
