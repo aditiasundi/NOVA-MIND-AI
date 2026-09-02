@@ -25,13 +25,30 @@ exports.validateLogin = (req, res, next) => {
   next();
 };
 
+const ALLOWED_MODES = [
+  'Study Mode',
+  'Coding Assistant',
+  'DSA Helper',
+  'Resume Reviewer',
+  'Quiz Generator',
+  'Notes Generator',
+  'Assignment Helper',
+  'Viva Preparation',
+];
+
 exports.validateChat = (req, res, next) => {
-  const { prompt, mode } = req.body;
-  if (!prompt || prompt.trim().length === 0) {
+  const { prompt, mode, chatId } = req.body;
+  if (!prompt || typeof prompt !== 'string' || prompt.trim().length === 0) {
     return res.status(400).json({ error: 'Chat prompt cannot be empty' });
   }
-  if (!mode) {
-    return res.status(400).json({ error: 'AI mode is required' });
+  if (prompt.length > 4000) {
+    return res.status(400).json({ error: 'Chat prompt exceeds maximum length of 4000 characters' });
+  }
+  if (!mode || !ALLOWED_MODES.includes(mode)) {
+    return res.status(400).json({ error: 'Invalid or missing AI mode' });
+  }
+  if (chatId && !validator.isMongoId(String(chatId))) {
+    return res.status(400).json({ error: 'Invalid chat ID format' });
   }
   next();
 };
