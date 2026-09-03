@@ -75,7 +75,12 @@ export default function HistoryPage() {
                   <p className="text-sm uppercase tracking-[0.28em] text-indigo-300">{chat.mode}</p>
                   <h2 className="mt-3 text-xl font-semibold text-white">{chat.title}</h2>
                 </div>
-                <button onClick={() => deleteChat(chat._id)} className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10">
+                <button
+                  type="button"
+                  onClick={() => deleteChat(chat._id)}
+                  aria-label={`Delete conversation: ${chat.title}`}
+                  className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                >
                   Delete
                 </button>
               </div>
