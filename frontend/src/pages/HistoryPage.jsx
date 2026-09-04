@@ -52,9 +52,10 @@ export default function HistoryPage() {
             <p className="text-sm uppercase tracking-[0.36em] text-indigo-300">Chat history</p>
             <h1 className="mt-3 text-4xl font-semibold">Review your previous sessions</h1>
           </div>
-          <div className="flex w-full max-w-sm items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-4 py-3">
+          <div className="flex w-full max-w-sm items-center gap-3 rounded-full border border-slate-800 bg-slate-900/80 px-4 py-3 focus-within:ring-2 focus-within:ring-indigo-500">
             <input
               type="search"
+              aria-label="Search conversations"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search chats"
@@ -75,7 +76,12 @@ export default function HistoryPage() {
                   <p className="text-sm uppercase tracking-[0.28em] text-indigo-300">{chat.mode}</p>
                   <h2 className="mt-3 text-xl font-semibold text-white">{chat.title}</h2>
                 </div>
-                <button onClick={() => deleteChat(chat._id)} className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10">
+                <button
+                  type="button"
+                  onClick={() => deleteChat(chat._id)}
+                  aria-label={`Delete conversation: ${chat.title}`}
+                  className="rounded-full border border-red-500/30 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                >
                   Delete
                 </button>
               </div>
